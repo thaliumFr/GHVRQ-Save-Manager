@@ -113,7 +113,7 @@ namespace GHVRQ_Save_Manager
                 {
                     PlayerStatusScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
                     ItemsPageView.MaximumHeightRequest = GetDesiredElementHeight(Height, true);
-                    MapScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
+                    //MapScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
                     WorldScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
                 }
             };

@@ -31,7 +31,8 @@
                     </ScrollView>
                 </material:TabItem>
 
-                <material:TabItem Title="Player Injury">
+                <!--
+                <material:TabItem Title="Player Injury" IsVisible="False">
                     <material:TabItem.ContentTemplate>
                         <DataTemplate>
                             <VerticalStackLayout>
@@ -41,26 +42,29 @@
                         </DataTemplate>
                     </material:TabItem.ContentTemplate>
                 </material:TabItem>
-
+                -->
+                
                 <material:TabItem Title="World">
                     <ScrollView x:Name="WorldScrollView" Padding="50" Orientation="Vertical" VerticalOptions="Start">
                         <pages:WorldPage x:Name="WorldPageView" BindingContext="{Binding}" VerticalOptions="Start"/>
                     </ScrollView>
                 </material:TabItem>
-
+                
                 <material:TabItem x:Name="ItemsTab" Title="Items"  >
                     <pages:ItemsPage x:Name="ItemsPageView" BindingContext="{Binding}" VerticalOptions="Start"/>
                 </material:TabItem>
             
-                <material:TabItem Title="Notebook">
+                <!--
+                <material:TabItem Title="Notebook" IsVisible="False">
                     <Label Text="Notebook Tab isn't available for now" />
                 </material:TabItem>
-            
-                <material:TabItem Title="Map">
+                
+                <material:TabItem Title="Map" IsVisible="False">
                     <ScrollView VerticalOptions="Fill" VerticalScrollBarVisibility="Always" x:Name="MapScrollView">
                         <pages:MapPage/>
                     </ScrollView>
                 </material:TabItem>
+                 -->
             </material:TabView>
         </VerticalStackLayout>
         <VerticalStackLayout x:Name="PopupPanel" IsVisible="{Binding IsAlertDialogVisible}" BackgroundColor="DimGrey">
