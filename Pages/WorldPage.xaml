@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui"
+             xmlns:components="clr-namespace:GHVRQ_Save_Manager.Components"
+             xmlns:fa="clr-namespace:UraniumUI.Icons.FontAwesome;assembly=UraniumUI.Icons.FontAwesome"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             x:Class="GHVRQ_Save_Manager.Pages.WorldPage">
+    
+    <VerticalStackLayout VerticalOptions="Fill" HorizontalOptions="Start">
+        <VerticalStackLayout>
+            <material:TextField Title="nutrientsDepletionMultiplier" Margin="0, 5" ReturnCommandParameter="world.nutrientsDepletionMultiplier" Loaded="AddFieldToList"/>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Tribes" />
+                <material:CheckBox CommandParameter="world.tribes" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Predators" />
+                <material:CheckBox CommandParameter="world.predators" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Arachnids" />
+                <material:CheckBox CommandParameter="world.arachnids" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Leeches" />
+                <material:CheckBox CommandParameter="world.leeches" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Snakes" />
+                <material:CheckBox CommandParameter="world.snakes" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Aquatic" />
+                <material:CheckBox CommandParameter="world.aquatic" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Energy Loss" />
+                <material:CheckBox CommandParameter="world.energy" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="HP Loss" />
+                <material:CheckBox CommandParameter="world.lossHP" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Sanity Loss" />
+                <material:CheckBox CommandParameter="world.sanity" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Map Navigation Cursor" />
+                <material:CheckBox CommandParameter="world.mapNavigation" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+
+            <material:TextField Title="Time" Margin="0, 5" ReturnCommandParameter="world.time" Loaded="AddFieldToList"/>
+
+            <HorizontalStackLayout Margin="0, 5">
+                <Label Text="Day Night Cycle" />
+                <material:CheckBox CommandParameter="world.dayCycleEnabled" Loaded="AddFieldToList" Margin="10, 0"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

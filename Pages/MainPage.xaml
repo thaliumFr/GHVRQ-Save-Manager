@@ -43,10 +43,9 @@
                 </material:TabItem>
 
                 <material:TabItem Title="World">
-                    <VerticalStackLayout>
-                        <Label Text="World Tab isn't available for now" />
-                    
-                    </VerticalStackLayout>
+                    <ScrollView x:Name="WorldScrollView" Padding="50" Orientation="Vertical" VerticalOptions="Start">
+                        <pages:WorldPage x:Name="WorldPageView" BindingContext="{Binding}" VerticalOptions="Start"/>
+                    </ScrollView>
                 </material:TabItem>
 
                 <material:TabItem x:Name="ItemsTab" Title="Items"  >
