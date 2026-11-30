@@ -69,7 +69,11 @@
                         </DataTrigger>
                     </Button.Triggers>
                 </Button>
-                <Button x:Name="DeleteButton" Text="Delete Object" IsEnabled="False" BackgroundColor="DarkRed" Margin="0,0,0,10" Clicked="DeleteButton_Clicked"/>
+                <Button x:Name="DeleteButton" Text="Delete Object" BackgroundColor="DarkRed" Margin="0,0,0,10" Clicked="DeleteButton_Clicked">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="FASolid" Glyph="{x:Static fa:Solid.Trash}" Color="{DynamicResource Text}" Size="15"/>
+                    </Button.ImageSource>
+                </Button>
             </VerticalStackLayout>
 
             <CollectionView Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" HorizontalOptions="Start" FlowDirection="LeftToRight" ItemsUpdatingScrollMode="KeepScrollOffset" SelectionMode="None" CanReorderItems="False" ItemsSource="{Binding Components}" ItemTemplate="{StaticResource ComponentSelector}" >

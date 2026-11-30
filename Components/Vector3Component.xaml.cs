@@ -12,6 +12,27 @@ public partial class Vector3InputComponent : ContentView
 	public Vector3InputComponent()
 	{
 		InitializeComponent();
+        XField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(XField.Text, out float x))
+            {
+                Vector3val = new Vector3(x, Vector3val.Y, Vector3val.Z);
+            }
+        };
+        YField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(YField.Text, out float y))
+            {
+                Vector3val = new Vector3(Vector3val.X, y, Vector3val.Z);
+            }
+        };
+        ZField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(ZField.Text, out float z))
+            {
+                Vector3val = new Vector3(Vector3val.X, Vector3val.Y, z);
+            }
+        };
     }
 
     public static readonly BindableProperty XElementValueProperty = BindableProperty.Create(

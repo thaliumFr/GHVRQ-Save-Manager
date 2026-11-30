@@ -9,6 +9,17 @@ namespace GHVRQ_Save_Manager.Data.math
         public float z;
         public float w;
 
+        /// <summary>
+        /// Returns a Rotation as such as the element is in its default position
+        /// </summary>  
+        /// <returns>
+        /// Returns as Rotation(0,0,0,1)
+        /// </returns>
+        public static Rotation Identity { get {
+                return new Rotation() { x=0,y=0,z=0,w=1 };
+            } 
+        }
+
         public Vector3 EulerAngles
         {
             get

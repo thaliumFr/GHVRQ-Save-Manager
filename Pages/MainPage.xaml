@@ -67,9 +67,33 @@
                  -->
             </material:TabView>
         </VerticalStackLayout>
-        <VerticalStackLayout x:Name="PopupPanel" IsVisible="{Binding IsAlertDialogVisible}" BackgroundColor="DimGrey">
-            <Label Text="{Binding AlertDialogTitle}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="Large" FontAttributes="Bold"/>
-            <Button x:Name="CancelButton" Clicked="CancelButton_Clicked" Text="Cancel" />
-        </VerticalStackLayout>
+        <Grid x:Name="PopupPanel" IsVisible="{Binding IsAlertDialogVisible}"  BackgroundColor="#DF303030">
+        <Border  BackgroundColor="{DynamicResource OffBlack}"  Padding="100" HorizontalOptions="Center"
+        VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout x:Name="ObjectCreationPanel" HorizontalOptions="Center">
+                    <Label Text="Create object" HorizontalOptions="Center" VerticalOptions="Center" FontSize="Large" FontAttributes="Bold" Margin="0,0,0,25"/>
+                    <material:DropdownField x:Name="ObjectCreationIDDropdown" Title="Object type"/>
+                    <HorizontalStackLayout HorizontalOptions="Fill" Margin="0, 10">
+                        <material:TextField Title="Object UUID" x:Name="ObjectCreationUUIDField" MinimumWidthRequest="200" IsReadOnly="True" IsEnabled="False" HorizontalOptions="Fill"/>
+                        <Button x:Name="ObjectCreationUUIDRandomButton" Margin="5,0" Clicked="ObjectCreationUUIDRandomButton_Clicked" BackgroundColor="{DynamicResource Tertiary}">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="FASolid" Glyph="{x:Static fa:Solid.Shuffle}" Color="{DynamicResource Text}" Size="15"/>
+                            </Button.ImageSource>
+                        </Button>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="End">
+                        <Button x:Name="CancelButton" Clicked="CancelButton_Clicked" Text="Cancel" BackgroundColor="Red" Margin="10, 0"/>
+                        <Button ImageSource="savegame_icon.png" x:Name="CreateObjectValidateBtn" Clicked="CreateObjectValidateBtn_Clicked" Text="Create Object" BackgroundColor="Green" Margin="10, 0"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+        </Border>
+    </Grid>
+        
     </Grid>
 </uranium:UraniumContentPage>

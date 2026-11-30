@@ -12,7 +12,35 @@ public partial class Vector4InputComponent : ContentView
 	public Vector4InputComponent()
 	{
 		InitializeComponent();
-	}
+        XField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(XField.Text, out float x))
+            {
+                Vector4val = new Vector4(x, Vector4val.Y, Vector4val.Z, Vector4val.W);
+            }
+        };
+        YField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(YField.Text, out float y))
+            {
+                Vector4val = new Vector4(Vector4val.X, y, Vector4val.Z, Vector4val.W);
+            }
+        };
+        ZField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(ZField.Text, out float z))
+            {
+                Vector4val = new Vector4(Vector4val.X, Vector4val.Y, z, Vector4val.W);
+            }
+        };
+        WField.TextChanged += (s, e) =>
+        {
+            if (float.TryParse(WField.Text, out float w))
+            {
+                Vector4val = new Vector4(Vector4val.X, Vector4val.Y, Vector4val.Z, w);
+            }
+        };
+    }
 
     public static readonly BindableProperty XElementValueProperty = BindableProperty.Create(
         nameof(XElementValue),

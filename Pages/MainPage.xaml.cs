@@ -8,6 +8,8 @@ using UraniumUI.Material.Controls;
 using UraniumUI.Controls;
 using UraniumUI.Pages;
 using CheckBox = UraniumUI.Material.Controls.CheckBox;
+using GHVRQ_Save_Manager.Data.math;
+using System.Numerics;
 
 namespace GHVRQ_Save_Manager
 {
@@ -43,6 +45,12 @@ namespace GHVRQ_Save_Manager
             BindingContext = this;
             _instance = this;
             InitializeComponent();
+
+            ObjectCreationUUIDField.Text = RandomIDs.GetRandomID().ToString();
+
+            string[] ItemIDs = Enum.GetNames<EItemID>();
+            ItemIDs.Sort();
+            ObjectCreationIDDropdown.ItemsSource = ItemIDs;
 
             // Setting up event handlers
 
@@ -86,6 +94,12 @@ namespace GHVRQ_Save_Manager
             TabbedView.SelectedTabChanged += (_, e) =>
             {
                 Debug.WriteLine($"Current tab: {e.Title}");
+            };
+
+            OnNewGHVRObjectCreationRequest += (_, obj) =>
+            {
+                Debug.WriteLine($"New GHVRObject creation requested: \n- UUID: {obj.Object_Id}\n- Type: {obj.ItemID}");
+                XMLReaderSystem.CreateNewObject(obj);
             };
 
             //Setting Tab content
@@ -226,10 +240,44 @@ namespace GHVRQ_Save_Manager
 #endif
         }
 
-        private void CancelButton_Clicked(object sender, EventArgs e)
+        // POPUPS
+
+        public static event EventHandler<GHVRObject> OnNewGHVRObjectCreationRequest;
+
+        private void ClosePanel()
         {
             AlertDialogTitle = "";
             IsAlertDialogVisible = false;
+        }
+
+        private void CancelButton_Clicked(object sender, EventArgs e)
+        {
+            ClosePanel();
+        }
+
+        private void CreateObjectValidateBtn_Clicked(object sender, EventArgs e)
+        {
+            if (!ObjectCreationIDDropdown.HasValue || string.IsNullOrEmpty(ObjectCreationUUIDField.Text))
+            {
+                //ShowAlertDialog("Please fill in all fields.");
+                return;
+            }
+
+            GHVRObject obj = new()
+            {
+                ItemID = Enum.Parse<EItemID>(ObjectCreationIDDropdown.SelectedItem?.ToString()!),
+                Object_Id = ObjectCreationUUIDField.Text,
+                Position = Vector3.Zero,
+                Rotation = Data.math.Rotation.Identity,
+            };
+
+            OnNewGHVRObjectCreationRequest.Invoke(sender, obj);
+            ClosePanel();
+        }
+
+        private void ObjectCreationUUIDRandomButton_Clicked(object sender, EventArgs e)
+        {
+            ObjectCreationUUIDField.Text = RandomIDs.GetRandomID().ToString();
         }
     }
 }

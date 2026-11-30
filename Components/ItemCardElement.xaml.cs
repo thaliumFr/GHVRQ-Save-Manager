@@ -1,4 +1,5 @@
 using GHVRQ_Save_Manager.Data;
+using GHVRQ_Save_Manager.Pages;
 using GHVRQ_Save_Manager.XML;
 using System.Diagnostics;
 using UraniumUI.Controls;
@@ -8,14 +9,17 @@ namespace GHVRQ_Save_Manager.Components;
 
 public partial class ItemCardComponent : ContentView
 {
-    private string[] EItemIDs = Enum.GetNames<EItemID>();
-    private string[] EItemCategories = Enum.GetNames<BackpackObject.Category>();
+    private static string[] EItemIDs = Enum.GetNames<EItemID>();
+    private static string[] EItemCategories = Enum.GetNames<BackpackObject.Category>();
+
+    private static bool IsAlreadySorted = false;
 
     public ItemCardComponent()
     {
         BindingContext = this;
         InitializeComponent();
 
+        if (!IsAlreadySorted) EItemIDs.Sort();
         ItemIDDropdown.ItemsSource = EItemIDs;
         ItemCatDropdown.ItemsSource = EItemCategories;
     }
@@ -83,9 +87,8 @@ public partial class ItemCardComponent : ContentView
 
     private void DeleteButton_Clicked(object sender, EventArgs e)
     {
-        Item.RemoveAllComponents();
-        Item.RemoveFromBackpack();
-        Item.RemoveFromHolster();
+        XMLReaderSystem.DeleteObject(Item);
+        ItemsPage.DeleteItem(Item);
     }
 
     private void TextField_Loaded(object sender, EventArgs e)

@@ -6,8 +6,8 @@
              x:Class="GHVRQ_Save_Manager.Components.Vector3InputComponent"
              x:Name="Vector3Input">
     <HorizontalStackLayout>
-        <material:TextField Title="x" ReturnCommandParameter="x" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
-        <material:TextField Title="y" ReturnCommandParameter="y" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
-        <material:TextField Title="z" ReturnCommandParameter="z" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
+        <material:TextField Title="x" x:Name="XField" ReturnCommandParameter="x" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
+        <material:TextField Title="y" x:Name="YField" ReturnCommandParameter="y" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
+        <material:TextField Title="z" x:Name="ZField" ReturnCommandParameter="z" BorderColor="Transparent" HorizontalOptions="Start" Loaded="AddFieldToList"></material:TextField>
     </HorizontalStackLayout>
 </ContentView>

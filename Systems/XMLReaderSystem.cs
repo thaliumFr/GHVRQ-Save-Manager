@@ -1,8 +1,8 @@
 ﻿using GHVRQ_Save_Manager.Data;
+using GHVRQ_Save_Manager.Data.math;
+using GHVRQ_Save_Manager.Pages;
 using System.Diagnostics;
 using System.Xml.Linq;
-using UraniumUI.Material.Controls;
-using CheckBox = UraniumUI.Material.Controls.CheckBox;
 
 namespace GHVRQ_Save_Manager.XML
 {
@@ -73,8 +73,6 @@ namespace GHVRQ_Save_Manager.XML
                 {
                     element.Value = textFieldData.Field.Text;
                 };
-
-                Debug.WriteLine($"Text element: {element.Value}");
                 field.Value = element.Value;
             }
             else if (field is ToggleFieldData checkBox)
@@ -84,8 +82,6 @@ namespace GHVRQ_Save_Manager.XML
                     element.Value = checkBox.Field.IsChecked.ToString();
                 };
                 checkBox.Field.IsChecked = bool.Parse(element.Value);
-
-                Debug.WriteLine($"Toggled element: {element.Value}");
             }
             MainPage.FieldLinks.TryAdd(field, element);
 
@@ -209,10 +205,12 @@ namespace GHVRQ_Save_Manager.XML
             return objects;
         }
 
-        public static List<GHVRObject> GetAllGHVRObjects()
+        public static List<GHVRObject> GetAllGHVRObjects(out long[] IDs)
         {
             List<GHVRObject> objects = [];
             XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("OBJECTS_LIST");
+
+            IDs = [];
 
             if (itemsElement == null) return [];
 
@@ -243,6 +241,7 @@ namespace GHVRQ_Save_Manager.XML
                         w = Single.TryParse(rot?.Element("w")?.Value.Replace(".", ",") ?? "1", out float rw) ? rw : 1
                     }
                 };
+                IDs = [..IDs, long.Parse(obj.Object_Id)];
 
                 BackpackObject? backpackObj = backpackObjects.Find(BObj => BObj.Object_Id == obj.Object_Id);
                 HolsterObject? holsterObj = holsterObjects.Find(HObj => HObj.Object_Id == obj.Object_Id);
@@ -264,6 +263,63 @@ namespace GHVRQ_Save_Manager.XML
                 objects.Add(obj);
             }
             return objects;
+        }
+
+        public static void RemoveAllObjectComponents(GHVRObject obj)
+        {
+            int removedCount = 0;
+            XElement? consumables = GetCategoryElement(Category.Items)?.Element("CONSUMABLES_LIST");
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element("DRINKABLES_LIST");
+            XElement? damagables = GetCategoryElement(Category.Items)?.Element("DAMAGABLES_LIST");
+            foreach (var consumable in consumables?.Elements("CONSUMABLE").Where(c => c.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            {
+                consumable.Remove();
+                removedCount++;
+            }
+            foreach (var drinkable in drinkables?.Elements("DRINKABLE").Where(d => d.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            {
+                drinkable.Remove();
+                removedCount++;
+            }
+            foreach (var damagable in damagables?.Elements("DAMAGABLE").Where(d => d.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            {
+                damagable.Remove();
+                removedCount++;
+            }
+            Debug.WriteLine($"Removed {removedCount} components for object {obj.Object_Id}");
+        }
+
+        public static void DeleteObject(GHVRObject obj)
+        {
+            obj.RemoveAllComponents();
+            obj.BackpackObject?.XMLElement?.Remove();
+            obj.HolsterObject?.XMLElement?.Remove();
+            obj.XMLElement?.Remove();
+            Debug.WriteLine($"Deleted object {obj.Object_Id}");
+        }
+
+        public static void CreateNewObject(GHVRObject obj)
+        {
+            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("OBJECTS_LIST");
+            if (itemsElement == null) return;
+            
+            XElement newObject = new("OBJECT",
+                new XElement("OBJECT_ID", obj.Object_Id),
+                new XElement("TYPE", obj.ItemID),
+                new XElement("POSITION",
+                    new XElement("x", obj.Position.X.ToString().Replace(",", ".")),
+                    new XElement("y", obj.Position.Y.ToString().Replace(",", ".")),
+                    new XElement("z", obj.Position.Z.ToString().Replace(",", "."))
+                ),
+                new XElement("ROTATION",
+                    new XElement("x", obj.Rotation.x.ToString().Replace(",", ".")),
+                    new XElement("y", obj.Rotation.y.ToString().Replace(",", ".")),
+                    new XElement("z", obj.Rotation.z.ToString().Replace(",", ".")),
+                    new XElement("w", obj.Rotation.w.ToString().Replace(",", "."))
+                )
+            );
+            itemsElement.Add(newObject);
+            ItemsPage.OnNewGHVRObjectCreated.Invoke(null, obj);
         }
 
         public enum Category

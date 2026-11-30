@@ -1,4 +1,5 @@
 using GHVRQ_Save_Manager.Data;
+using GHVRQ_Save_Manager.Data.math;
 using GHVRQ_Save_Manager.XML;
 using Microsoft.Maui.Controls.Platform;
 using MvvmHelpers;
@@ -14,8 +15,7 @@ public partial class ItemsPage : ContentView
     public static ObservableRangeCollection<GHVRObject> ObjectsToDisplay { get; set; }
 
     static event EventHandler OnUpdateObjectsCollection;
-
-
+    public static EventHandler<GHVRObject> OnNewGHVRObjectCreated;
 
     public ItemsPage()
 	{
@@ -31,11 +31,20 @@ public partial class ItemsPage : ContentView
         {
             ItemsCollectionView.HeightRequest = Height;
         };
+
+        OnNewGHVRObjectCreated += (_, obj) =>
+        {
+            UpdateGHVRObjectsList();
+            GoToObject(obj);
+        };
     }
 
     public static void UpdateGHVRObjectsList()
     {
-        objects = XMLReaderSystem.GetAllGHVRObjects();
+        objects = XMLReaderSystem.GetAllGHVRObjects(out long[] IDs);
+        IDs.Sort();
+        RandomIDs.AllItemsIDs = IDs;
+
         filteredObjects = objects;
 
         OnUpdateObjectsCollection?.Invoke(null, new());
@@ -54,15 +63,15 @@ public partial class ItemsPage : ContentView
     private void FilterSearchBar(string text, bool OnlyInBackpack = false, bool OnlyInHolsters = false)
     {
         if (String.IsNullOrEmpty(text)) filteredObjects = objects;
-        else if (int.TryParse(text.Trim(), out int result))
+        else if (long.TryParse(text.Trim(), out long result))
         {
             Debug.WriteLine("Searching with Object ID");
-            filteredObjects = objects.Where(o => o.Object_Id.StartsWith(text.Trim())).ToList();
+            filteredObjects = objects.Where(o => o.Object_Id.StartsWith(text.Trim()) || o.Object_Id.ToString().Trim() == text.Trim()).ToList();
         }
         else
         {
             Debug.WriteLine("Searching with ItemID");
-            filteredObjects = objects.Where(o => o.ItemID.ToString().Contains(text.ToUpper())).ToList();
+            filteredObjects = objects.Where(o => o.ItemID.ToString().Trim().Contains(text.ToUpper().Trim()) || o.ItemID.ToString().Trim() == text.Trim()).ToList();
         }
         
         
@@ -91,6 +100,27 @@ public partial class ItemsPage : ContentView
     private void IsInHToggle_CheckChanged(object sender, EventArgs e)
     {
         FilterSearchBar(ItemSearchBar.Text, IsInBPToggle.IsChecked, IsInHToggle.IsChecked);
+    }
+
+    public static void AddItem(GHVRObject obj)
+    {
+
+    }
+
+    void GoToObject(GHVRObject obj)
+    {
+        IsInBPToggle.IsChecked = false;
+        IsInHToggle.IsChecked = false;
+        ItemSearchBar.Text = obj.Object_Id;
+        FilterSearchBar(obj.Object_Id);
+        ItemsCollectionView.ScrollTo(obj, position: ScrollToPosition.Center, animate: true);
+    }
+
+    public static void DeleteItem(GHVRObject obj)
+    {
+        objects.Remove(obj);
+        filteredObjects.Remove(obj);
+        OnUpdateObjectsCollection?.Invoke(null, new());
     }
 
     private void CreateObjectButton_Clicked(object sender, EventArgs e)
