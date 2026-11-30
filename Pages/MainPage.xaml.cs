@@ -100,6 +100,7 @@ namespace GHVRQ_Save_Manager
             {
                 Debug.WriteLine($"New GHVRObject creation requested: \n- UUID: {obj.Object_Id}\n- Type: {obj.ItemID}");
                 XMLReaderSystem.CreateNewObject(obj);
+                ObjectCreationUUIDField.Text = RandomIDs.GetRandomID().ToString();
             };
 
             //Setting Tab content
