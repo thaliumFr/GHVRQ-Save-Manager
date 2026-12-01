@@ -20,7 +20,7 @@ Manage and edit your save file settings after they've been created, finally allo
 
 | Manage Items  | Create new Items |
 | ------------- | ------------- |
-| ![Items](https://raw.githubusercontent.com/thaliumFr/GHVRQ-Save-Manager/refs/heads/master/GithubReadmeRessources/ItemsPage.png) | ![Items](https://github.com/thaliumFr/GHVRQ-Save-Manager/blob/master/GithubReadmeRessources/ItemsCreationPage.png?raw=true)  |
+| ![Items](https://github.com/thaliumFr/GHVRQ-Save-Manager/blob/master/GithubReadmeRessources/ItemsPage.png?raw=true) | ![Items](https://github.com/thaliumFr/GHVRQ-Save-Manager/blob/master/GithubReadmeRessources/ItemsCreationPage.png?raw=true)  |
 
 ## Progress
 Feature progess (at least towards a usable pre-release version)
