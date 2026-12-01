@@ -43,6 +43,9 @@ Feature progess (at least towards a usable pre-release version)
 - [ ] Injuries Deletion
 - [ ] Injuries Creation
 - [ ] Adding "are you sure?" popups for destructive actions
+- [ ] Popups for errors and warnings
+- [x] Popup for Items Creation
+- [ ] Making one popup selection system for all popups
 - [ ] *Map viewer (Optional)*
 - [ ] A LOT OF BUG FIXING
 
