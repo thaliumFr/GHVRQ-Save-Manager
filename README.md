@@ -39,6 +39,10 @@ Feature progess (at least towards a usable pre-release version)
 - [x] Items Components Editing
 - [ ] Items Components Creation
 - [x] Items Components Deletion
+- [x] Basic components (Consumable, Drinkable, Damagable)
+- [x] Inventory Components (Backpack, Holster) -> merged into inventory management system
+- [ ] Fauna/Flora Components (Plants, Animal Pens)
+- [ ] Construction Ghosts Components
 - [ ] Injuries Edition
 - [ ] Injuries Deletion
 - [ ] Injuries Creation
