@@ -3,6 +3,7 @@ using GHVRQ_Save_Manager.Data;
 
 namespace GHVRQ_Save_Manager.Selectors;
 using ConsumableComponent = Data.ConsumableComponent;
+using DrinkableComponent = Data.DrinkableComponent;
 
 public class ComponentTemplateSelector : DataTemplateSelector
 {

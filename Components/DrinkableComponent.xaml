@@ -1,0 +1,31 @@
+<ContentView x:Class="GHVRQ_Save_Manager.Components.DrinkableComponent"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GHVRQ_Save_Manager.Data"
+             xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui" 
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:components="clr-namespace:GHVRQ_Save_Manager.Components"
+             x:DataType="models:DrinkableComponent">
+    <Border Stroke="{DynamicResource Text}" StrokeShape="RoundRectangle 3" Padding="10" HorizontalOptions="Start" VerticalOptions="Start">
+        <uranium:ExpanderView IsExpanded="False" HorizontalOptions="Start">
+            <uranium:ExpanderView.Header>
+                <Label Text="Drinkable" FontAttributes="Bold" />
+            </uranium:ExpanderView.Header>
+            <CollectionView x:Name="DrinkableListView" ItemsSource="{Binding MIXTURE}" FlowDirection="LeftToRight" BackgroundColor="Transparent" SelectionMode="None" HorizontalOptions="Start">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Liquid">
+                        <components:LiquidComponent BindingContext="{Binding}" HorizontalOptions="Start"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyViewTemplate>
+                    <DataTemplate>
+                        <Label Text="No liquids in mixture" FontAttributes="Italic" HorizontalOptions="Start" />
+                    </DataTemplate>
+                </CollectionView.EmptyViewTemplate>
+            </CollectionView>
+        </uranium:ExpanderView>
+    </Border>
+</ContentView>

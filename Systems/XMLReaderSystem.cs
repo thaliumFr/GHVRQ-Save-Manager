@@ -160,7 +160,8 @@ namespace GHVRQ_Save_Manager.XML
                     {
                         liquidID = Enum.TryParse(liquid.Element("LIQUID_ID")?.Value, out ELiquids liquidID) ? liquidID : ELiquids.CLEAN_WATER,
                         concentration = float.TryParse(liquid.Element("CONCENTRATION")?.Value, out float concentration) ? concentration : 0,
-                        amount = float.TryParse(liquid.Element("AMOUNT")?.Value, out float amount) ? amount : 0
+                        amount = float.TryParse(liquid.Element("AMOUNT")?.Value, out float amount) ? amount : 0,
+                        XMLElement = liquid
                     });
                 }
                 components.Add(new DrinkableComponent()

@@ -1,0 +1,13 @@
+<ContentView x:Class="GHVRQ_Save_Manager.Components.LiquidComponent"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GHVRQ_Save_Manager.Data"
+             xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui" 
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             x:DataType="models:Liquid">
+    <VerticalStackLayout HorizontalOptions="Start">
+        <uranium:Dropdown x:Name="LiquidTypeDropdown" CommandParameter="liquidID" SelectedItem="{Binding liquidID}" Loaded="LiquidTypeDropdown_Loaded" />
+        <material:TextField Title="Amount" Text="{Binding amount}" ReturnCommandParameter="amount" Loaded="TextField_Loaded" BorderColor="Transparent" BorderThickness="0"/>
+        <material:TextField Title="Concentration" Text="{Binding concentration}" ReturnCommandParameter="concentration" Keyboard="Numeric" Loaded="TextField_Loaded" BorderColor="Transparent" BorderThickness="0"/>
+    </VerticalStackLayout>
+</ContentView>

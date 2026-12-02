@@ -44,6 +44,7 @@ namespace GHVRQ_Save_Manager.Data
         public ELiquids liquidID { get; set; }
         public float concentration { get; set; }
         public float amount { get; set; }
+        public XElement XMLElement { get; set; }
     }
 
     public struct DamagableComponent : IObjectComponent

@@ -19,10 +19,7 @@
         </DataTemplate>
 
         <DataTemplate x:Key="DrinkableTemplate" x:DataType="models:DrinkableComponent">
-            <VerticalStackLayout Padding="12">
-                <Label Text="Drinkable" FontAttributes="Bold" />
-                <Label Text="{Binding COMPONENT_ID}" FontAttributes="Bold" />
-            </VerticalStackLayout>
+            <components:DrinkableComponent BindingContext="{Binding}" HorizontalOptions="Start"/>
         </DataTemplate>
 
         <DataTemplate x:Key="ConsumableTemplate" x:DataType="models:ConsumableComponent">
@@ -77,6 +74,9 @@
             </VerticalStackLayout>
 
             <CollectionView Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" HorizontalOptions="Start" FlowDirection="LeftToRight" ItemsUpdatingScrollMode="KeepScrollOffset" SelectionMode="None" CanReorderItems="False" ItemsSource="{Binding Components}" ItemTemplate="{StaticResource ComponentSelector}" >
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+                </CollectionView.ItemsLayout>
             </CollectionView>
 
         </Grid>
