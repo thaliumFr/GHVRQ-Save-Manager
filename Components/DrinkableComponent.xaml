@@ -13,7 +13,7 @@
             </uranium:ExpanderView.Header>
             <CollectionView x:Name="DrinkableListView" ItemsSource="{Binding MIXTURE}" FlowDirection="LeftToRight" BackgroundColor="Transparent" SelectionMode="None" HorizontalOptions="Start">
                 <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20" />
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:Liquid">
