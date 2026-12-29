@@ -53,16 +53,17 @@
 
             <VerticalStackLayout x:Name="BackpackGrid" Grid.Column="1" Grid.Row="1" IsVisible="{Binding IsInBackpack}" >
                 <uranium:Dropdown x:Name="ItemCatDropdown" SelectedItem="{Binding BackpackObject.category}" BorderWidth="3" Grid.Row="0" Grid.Column="0" PropertyChanged="ItemCatDropdown_PropertyChanged"/>
-                <material:TextField x:Name="PageTextField" Title="Page" Text="{Binding BackpackObject.page}" Keyboard="Numeric" Grid.Row="1" Grid.Column="0" TextChanged="PageTextField_TextChanged"/>
-                <material:TextField x:Name="SlotTextField" Title="Slot" Text="{Binding BackpackObject.slot}" Keyboard="Numeric" Grid.Row="2" Grid.Column="0" TextChanged="SlotTextField_TextChanged"/>
+                <material:TextField x:Name="PageTextField" ToolTipProperties.Text="Page inside the tab [0 - 3]" Title="Page" Text="{Binding BackpackObject.page}" Keyboard="Numeric" Grid.Row="1" Grid.Column="0" TextChanged="PageTextField_TextChanged"/>
+                <material:TextField x:Name="SlotTextField" Title="Slot" Text="{Binding BackpackObject.slot}" ToolTipProperties.Text="Slot inside the page [0 - 8]" Keyboard="Numeric" Grid.Row="2" Grid.Column="0" TextChanged="SlotTextField_TextChanged"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Grid.Row="1" Grid.Column="2" Grid.RowSpan="3" HorizontalOptions="Start">
-                <Button x:Name="BackpackButton" Text="Add to backpack" ImageSource="backpack_icon.png" BackgroundColor="Green" Margin="0,0,0,10" CommandParameter="{Binding Object_Id}" Clicked="BackpackButton_Clicked">
+                <Button x:Name="BackpackButton" Text="Add to backpack" ImageSource="backpack_icon.png" BackgroundColor="Green" Margin="0,0,0,10" ToolTipProperties.Text="Adds to the backpack (the object won't be shown at it's coordinate)" CommandParameter="{Binding Object_Id}" Clicked="BackpackButton_Clicked">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding IsInBackpack}" Value="True">
                             <Setter Property="Text" Value="Remove from backpack"/>
                             <Setter Property="BackgroundColor" Value="DarkRed"/>
+                            <Setter Property="ToolTipProperties.Text" Value="Removes the object from the backpack (the object will be positioned in the world at it's coordinates)"/>
                         </DataTrigger>
                     </Button.Triggers>
                 </Button>
