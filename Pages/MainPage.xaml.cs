@@ -1,15 +1,15 @@
 ﻿using GHVRQ_Save_Manager.Data;
+using GHVRQ_Save_Manager.Data.math;
 using GHVRQ_Save_Manager.Pages;
 using GHVRQ_Save_Manager.Systems;
 using GHVRQ_Save_Manager.XML;
 using System.Diagnostics;
+using System.Numerics;
 using System.Xml.Linq;
-using UraniumUI.Material.Controls;
 using UraniumUI.Controls;
+using UraniumUI.Material.Controls;
 using UraniumUI.Pages;
 using CheckBox = UraniumUI.Material.Controls.CheckBox;
-using GHVRQ_Save_Manager.Data.math;
-using System.Numerics;
 
 namespace GHVRQ_Save_Manager
 {
@@ -56,7 +56,8 @@ namespace GHVRQ_Save_Manager
 
             ADB.OnDevicesChanged += ADB_OnDevicesChanged;
 
-            SaveFileLoader.OnSaveFileLoaded+= (_, files) => {
+            SaveFileLoader.OnSaveFileLoaded += (_, files) =>
+            {
                 Debug.WriteLine($"Save file loaded: {files.Count}");
                 SaveFileDropdown.ItemsSource = files.Select(file => $"{file.FileName} ({file.Type})").ToList();
             };
@@ -122,16 +123,16 @@ namespace GHVRQ_Save_Manager
             base.OnAppearing();
             await Task.Delay(100);
 
-           SizeChanged += (_, e) =>
-            {
-                if (Height > HeaderHeight)
-                {
-                    PlayerStatusScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
-                    ItemsPageView.MaximumHeightRequest = GetDesiredElementHeight(Height, true);
-                    //MapScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
-                    WorldScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
-                }
-            };
+            SizeChanged += (_, e) =>
+             {
+                 if (Height > HeaderHeight)
+                 {
+                     PlayerStatusScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
+                     ItemsPageView.MaximumHeightRequest = GetDesiredElementHeight(Height, true);
+                     //MapScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
+                     WorldScrollView.MaximumHeightRequest = GetDesiredElementHeight(Height, false);
+                 }
+             };
         }
 
         public static void ShowAlertDialog(string title)
@@ -142,7 +143,7 @@ namespace GHVRQ_Save_Manager
 
         }
 
-        public static double GetDesiredElementHeight(double height,bool withSearchBar = false)
+        public static double GetDesiredElementHeight(double height, bool withSearchBar = false)
         {
             double newHeight = height - HeaderHeight;
             if (withSearchBar)
@@ -153,14 +154,15 @@ namespace GHVRQ_Save_Manager
             {
                 return newHeight;
             }
-            
+
         }
 
         private void ADB_OnDevicesChanged(object? sender, ADB.DeviceData[] devices)
         {
             MainThread.BeginInvokeOnMainThread(() =>
             {
-                if (Tools.IsDebug){
+                if (Tools.IsDebug)
+                {
                     OutputLabel.Text = "Debug mode, skipping device detection.";
                     return;
                 }
@@ -208,7 +210,7 @@ namespace GHVRQ_Save_Manager
         {
             object field = sender;
 
-            
+
 
             if (field is CheckBox checkBox)
             {
@@ -279,6 +281,34 @@ namespace GHVRQ_Save_Manager
         private void ObjectCreationUUIDRandomButton_Clicked(object sender, EventArgs e)
         {
             ObjectCreationUUIDField.Text = RandomIDs.GetRandomID().ToString();
+        }
+
+        private void GithubLink_Clicked(object sender, EventArgs e)
+        {
+            OpenLinkInBrowser("https://github.com/thaliumFr/GHVRQ-Save-Manager");
+        }
+
+        private void GHVRLink_Clicked(object sender, EventArgs e)
+        {
+            OpenLinkInBrowser("https://discord.gg/cn7DTwuKGp");
+        }
+
+        private void GHVRMLink_Clicked(object sender, EventArgs e)
+        {
+            OpenLinkInBrowser("https://discord.gg/8gdVxXAmRb");
+        }
+
+        public static async void OpenLinkInBrowser(string link)
+        {
+            try
+            {
+                Uri uri = new(link);
+                await Browser.Default.OpenAsync(uri, BrowserLaunchMode.SystemPreferred);
+            }
+            catch (Exception ex)
+            {
+                // An unexpected error occurred. No browser may be installed on the device.
+            }
         }
     }
 }

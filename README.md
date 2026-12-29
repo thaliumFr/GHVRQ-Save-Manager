@@ -1,7 +1,7 @@
-# GHVRQ Save Manager
+# GHVRS Save Manager
 
-GHVRQ Save Manager is a tool that allows you to manage your save files for the game GHVR on Quest Platforms. It provides an easier to use interface to edit your save files.
-Backing up save files will probably come later. As well as a tool to report bugs and issues with the game.
+GHVRS Save Manager is a tool that allows you to manage your save files for the game Green Hell VR on Quest and PCVR Extended Edition (so called "Standalone-Based"). It provides an easier to use interface to edit your save files.
+Backing up save files will probably come later.
 
 > [!CAUTION]
 > This app allows you to edit your save files, but it is not responsible for any issues that may arise from using it, it is made to be extremely permissive and doesn't check for errors. Use at your own risk.
@@ -40,6 +40,7 @@ Feature progess (at least towards a usable pre-release version)
 - [ ] Items Components Creation
 - [x] Items Components Deletion
 - [x] Basic components (Consumable, Drinkable, Damagable)
+- [x] Mixture Liquids Modification
 - [x] Inventory Components (Backpack, Holster) -> merged into inventory management system
 - [ ] Fauna/Flora Components (Plants, Animal Pens)
 - [ ] Construction Ghosts Components
@@ -52,6 +53,11 @@ Feature progess (at least towards a usable pre-release version)
 - [ ] Making one popup selection system for all popups
 - [ ] *Map viewer (Optional)*
 - [ ] A LOT OF BUG FIXING
+
+### PCVR Extended Edition Support
+- [ ] PCVR Save files selection
+- [ ] PCVR - Quest Save file Sync
+
 
 ## Development Dictionary
 ### UPS - Universal Path System
