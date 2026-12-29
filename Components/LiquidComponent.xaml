@@ -4,9 +4,19 @@
              xmlns:models="clr-namespace:GHVRQ_Save_Manager.Data"
              xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui" 
              xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
-             x:DataType="models:Liquid">
+             xmlns:fa="clr-namespace:UraniumUI.Icons.FontAwesome;assembly=UraniumUI.Icons.FontAwesome"
+             x:DataType="models:Liquid"
+             BindingContext="{Binding}">
     <VerticalStackLayout HorizontalOptions="Start">
-        <uranium:Dropdown x:Name="LiquidTypeDropdown" CommandParameter="liquidID" SelectedItem="{Binding liquidID}" Loaded="LiquidTypeDropdown_Loaded" />
+        <HorizontalStackLayout HorizontalOptions="Start">
+            <uranium:Dropdown x:Name="LiquidTypeDropdown" CommandParameter="liquidID" SelectedItem="{Binding liquidID}" Loaded="LiquidTypeDropdown_Loaded" />
+            <Button x:Name="RemoveLiquidButton" Clicked="RemoveLiquidButton_Clicked" HorizontalOptions="End" BackgroundColor="Transparent" BorderColor="Transparent" >
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="FASolid" Glyph="{x:Static fa:Solid.Xmark}" Color="{DynamicResource Text}"  />
+                </Button.ImageSource>
+            </Button>
+
+        </HorizontalStackLayout>
         <material:TextField Title="Amount" Text="{Binding amount}" ReturnCommandParameter="amount" Loaded="TextField_Loaded" BorderColor="Transparent" BorderThickness="0"/>
         <material:TextField Title="Concentration" Text="{Binding concentration}" ReturnCommandParameter="concentration" Keyboard="Numeric" Loaded="TextField_Loaded" BorderColor="Transparent" BorderThickness="0"/>
     </VerticalStackLayout>

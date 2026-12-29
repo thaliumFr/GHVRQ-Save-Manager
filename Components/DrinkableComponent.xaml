@@ -11,21 +11,22 @@
             <uranium:ExpanderView.Header>
                 <Label Text="Drinkable" FontAttributes="Bold" />
             </uranium:ExpanderView.Header>
-            <CollectionView x:Name="DrinkableListView" ItemsSource="{Binding MIXTURE}" FlowDirection="LeftToRight" BackgroundColor="Transparent" SelectionMode="None" HorizontalOptions="Start">
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Liquid">
-                        <components:LiquidComponent BindingContext="{Binding}" HorizontalOptions="Start"/>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-                <CollectionView.EmptyViewTemplate>
-                    <DataTemplate>
-                        <Label Text="No liquids in mixture" FontAttributes="Italic" HorizontalOptions="Start" />
-                    </DataTemplate>
-                </CollectionView.EmptyViewTemplate>
-            </CollectionView>
+            <VerticalStackLayout>
+                <CollectionView x:Name="DrinkableListView" FlowDirection="LeftToRight" BackgroundColor="Transparent" SelectionMode="None" HorizontalOptions="Start" CanReorderItems="False" ItemsUpdatingScrollMode="KeepItemsInView">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Liquid">
+                            <components:LiquidComponent liquid="{Binding}" DrinkableComponent="{Binding Source={RelativeSource AncestorType={x:Type components:DrinkableComponent}}}" HorizontalOptions="Start"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <Label Text="No liquids in mixture" FontAttributes="Italic" Padding="0, 10" />
+                    </CollectionView.EmptyView>
+                </CollectionView>
+                <Button x:Name="AddLiquidButton" Text="Add Liquid" Clicked="AddLiquidButton_Clicked" HorizontalOptions="Start" />
+            </VerticalStackLayout>
         </uranium:ExpanderView>
     </Border>
 </ContentView>

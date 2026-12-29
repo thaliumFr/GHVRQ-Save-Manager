@@ -12,6 +12,43 @@ namespace GHVRQ_Save_Manager.XML
 
         public static event EventHandler? OnXMLDocumentLoaded;
 
+        private struct Consts
+        {
+            public struct Items
+            {
+                public const string BackpackObjectsList = "BACKPACK_OBJECTS_LIST";
+                public const string BackpackObject = "BACKPACK_OBJECT";
+                public const string HolstersList = "HOLSTERS_LIST";
+                public const string ObjectsList = "OBJECTS_LIST";
+                public const string Holsters = "HOLSTERS";
+                public const string ID = "OBJECT_ID";
+            }
+            public struct Components
+            {
+                public const string ConsumablesList = "CONSUMABLES_LIST";
+                public const string DamagablesList = "DAMAGABLES_LIST";
+                public const string DrinkablesList = "DRINKABLES_LIST";
+
+                public const string ID = "COMPONENT_ID";
+                public const string Consumable = "CONSUMABLE";
+                public const string Damagable = "DAMAGABLE";
+                public const string Drinkable = "DRINKABLE";
+
+                public const string Mixture = "MIXTURE";
+                public const string Liquid = "LIQUID";
+            }
+            public struct Categories
+            {
+                public const string PlayerStatus = "playerStatus";
+                public const string PlayerInjury = "playerInjury";
+                public const string World = "world";
+                public const string Items = "items";
+                public const string TutorialNotebook = "tutorialNotebook";
+                public const string MapNotebook = "mapNotebook";
+
+            }
+        }
+
         public static ref XDocument? Load(string xmlFilePath)
         {
             if (String.IsNullOrEmpty(xmlFilePath) || !File.Exists(xmlFilePath)) return ref CurrentDoc;
@@ -42,22 +79,22 @@ namespace GHVRQ_Save_Manager.XML
             switch (category)
             {
                 case Category.Status:
-                    CategoryName = "playerStatus";
+                    CategoryName = Consts.Categories.PlayerStatus;
                     break;
                 case Category.Injury:
-                    CategoryName = "playerInjury";
+                    CategoryName = Consts.Categories.PlayerInjury;
                     break;
                 case Category.World:
-                    CategoryName = "world";
+                    CategoryName = Consts.Categories.World;
                     break;
                 case Category.Items:
-                    CategoryName = "items";
+                    CategoryName = Consts.Categories.Items;
                     break;
                 case Category.Notebook:
-                    CategoryName = "tutorialNotebook";
+                    CategoryName = Consts.Categories.TutorialNotebook;
                     break;
                 case Category.Map:
-                    CategoryName = "mapNotebook";
+                    CategoryName = Consts.Categories.MapNotebook;
                     break;
                 default: return null;
             }
@@ -110,16 +147,16 @@ namespace GHVRQ_Save_Manager.XML
         static List<BackpackObject> GetAllObjectsInBackpack()
         {
             List<BackpackObject> objects = [];
-            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("BACKPACK_OBJECTS_LIST");
+            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element(Consts.Items.BackpackObjectsList);
 
             if (itemsElement == null) return [];
 
-            foreach (XElement itemElement in itemsElement.Elements("BACKPACK_OBJECT"))
+            foreach (XElement itemElement in itemsElement.Elements(Consts.Items.BackpackObject))
             {
                 BackpackObject obj = new()
                 {
                     XMLElement = itemElement,
-                    Object_Id = itemElement.Element("OBJECT_ID")?.Value ?? "",
+                    Object_Id = itemElement.Element(Consts.Items.ID)?.Value ?? "",
                     category = Enum.TryParse(itemElement.Element("CATEGORY")?.Value, out BackpackObject.Category category) ? category : BackpackObject.Category.BACKPACK_TOOLS,
                     page = int.TryParse(itemElement.Element("PAGE")?.Value, out int page) ? page : 0,
                     slot = int.TryParse(itemElement.Element("SLOT")?.Value, out int slot) ? slot : 0
@@ -133,16 +170,16 @@ namespace GHVRQ_Save_Manager.XML
         static List<IObjectComponent> GetAllComponents()
         {
             List<IObjectComponent> components = [];
-            XElement? consumables = GetCategoryElement(Category.Items)?.Element("CONSUMABLES_LIST");
-            XElement? drinkables = GetCategoryElement(Category.Items)?.Element("DRINKABLES_LIST");
-            XElement? damagables = GetCategoryElement(Category.Items)?.Element("DAMAGABLES_LIST");
+            XElement? consumables = GetCategoryElement(Category.Items)?.Element(Consts.Components.ConsumablesList);
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DrinkablesList);
+            XElement? damagables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DamagablesList);
 
-            foreach (var consumable in consumables?.Elements("CONSUMABLE"))
+            foreach (var consumable in consumables?.Elements(Consts.Components.Consumable))
             {
                 components.Add(new ConsumableComponent()
                 {
-                    COMPONENT_ID = consumable.Element("COMPONENT_ID")?.Value ?? "",
-                    OBJECT_ID = consumable.Element("OBJECT_ID")?.Value ?? "",
+                    COMPONENT_ID = consumable.Element(Consts.Components.ID)?.Value ?? "",
+                    OBJECT_ID = consumable.Element(Consts.Items.ID)?.Value ?? "",
                     XMLElement = consumable,
                     STATE = Enum.TryParse(consumable.Element("STATE")?.Value, out ConsumableComponent.ConsumableState state) ? state : ConsumableComponent.ConsumableState.RAW,
                     PROGRESS_ROAST = float.TryParse(consumable.Element("PROGRESS_ROAST")?.Value, out float roast) ? roast : 0,
@@ -151,10 +188,10 @@ namespace GHVRQ_Save_Manager.XML
                     PROGRESS_SPOIL = float.TryParse(consumable.Element("PROGRESS_SPOIL")?.Value, out float spoil) ? spoil : 0
                 });
             }
-            foreach (var drinkable in drinkables?.Elements("DRINKABLE"))
+            foreach (var drinkable in drinkables?.Elements(Consts.Components.Drinkable))
             {
                 List<Liquid> mixture = [];
-                foreach (var liquid in drinkable.Element("MIXTURE")?.Elements("LIQUID"))
+                foreach (var liquid in drinkable.Element("MIXTURE")?.Elements(Consts.Components.Liquid))
                 {
                     mixture.Add(new Liquid()
                     {
@@ -166,18 +203,18 @@ namespace GHVRQ_Save_Manager.XML
                 }
                 components.Add(new DrinkableComponent()
                 {
-                    COMPONENT_ID = drinkable.Element("COMPONENT_ID")?.Value ?? "",
-                    OBJECT_ID = drinkable.Element("OBJECT_ID")?.Value ?? "",
+                    COMPONENT_ID = drinkable.Element(Consts.Components.ID)?.Value ?? "",
+                    OBJECT_ID = drinkable.Element(Consts.Items.ID)?.Value ?? "",
                     XMLElement = drinkable,
-                    MIXTURE = mixture
+                    MIXTURE = new MvvmHelpers.ObservableRangeCollection<Liquid>(mixture)
                 });
             }
-            foreach (var damagable in damagables?.Elements("DAMAGABLE"))
+            foreach (var damagable in damagables?.Elements(Consts.Components.Damagable))
             {
                 components.Add(new DamagableComponent()
                 {
-                    COMPONENT_ID = damagable.Element("COMPONENT_ID")?.Value ?? "",
-                    OBJECT_ID = damagable.Element("OBJECT_ID")?.Value ?? "",
+                    COMPONENT_ID = damagable.Element(Consts.Components.ID)?.Value ?? "",
+                    OBJECT_ID = damagable.Element(Consts.Items.ID)?.Value ?? "",
                     XMLElement = damagable,
                     HEALTH = int.TryParse(damagable.Element("HEALTH")?.Value, out int health) ? health : 0
                 });
@@ -188,16 +225,16 @@ namespace GHVRQ_Save_Manager.XML
         static List<HolsterObject> GetAllObjectsInHolsters()
         {
             List<HolsterObject> objects = [];
-            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("HOLSTERS_LIST");
+            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element(Consts.Items.HolstersList);
 
             if (itemsElement == null) return [];
 
-            foreach (XElement itemElement in itemsElement.Elements("HOLSTERS"))
+            foreach (XElement itemElement in itemsElement.Elements(Consts.Items.Holsters))
             {
                 HolsterObject obj = new()
                 {
                     XMLElement = itemElement,
-                    Object_Id = itemElement.Element("OBJECT_ID")?.Value ?? "",
+                    Object_Id = itemElement.Element(Consts.Items.ID)?.Value ?? "",
                     slot = Enum.TryParse(itemElement.Element("SLOT")?.Value, out HolsterObject.SlotType slot) ? slot : HolsterObject.SlotType.LEFT
                 };
                 objects.Add(obj);
@@ -209,7 +246,7 @@ namespace GHVRQ_Save_Manager.XML
         public static List<GHVRObject> GetAllGHVRObjects(out long[] IDs)
         {
             List<GHVRObject> objects = [];
-            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("OBJECTS_LIST");
+            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element(Consts.Items.ObjectsList);
 
             IDs = [];
 
@@ -227,7 +264,7 @@ namespace GHVRQ_Save_Manager.XML
                 GHVRObject obj = new()
                 {
                     XMLElement = itemElement,
-                    Object_Id = itemElement.Element("OBJECT_ID")?.Value ?? "",
+                    Object_Id = itemElement.Element(Consts.Items.ID)?.Value ?? "",
                     ItemID = Enum.TryParse(itemElement.Element("TYPE")?.Value, out EItemID itemType) ? itemType : EItemID.NONE,
                     Position = new System.Numerics.Vector3(
                         Single.TryParse(pos?.Element("x")?.Value.Replace(".", ",") ?? "0", out float x) ? x : 0,
@@ -269,20 +306,20 @@ namespace GHVRQ_Save_Manager.XML
         public static void RemoveAllObjectComponents(GHVRObject obj)
         {
             int removedCount = 0;
-            XElement? consumables = GetCategoryElement(Category.Items)?.Element("CONSUMABLES_LIST");
-            XElement? drinkables = GetCategoryElement(Category.Items)?.Element("DRINKABLES_LIST");
-            XElement? damagables = GetCategoryElement(Category.Items)?.Element("DAMAGABLES_LIST");
-            foreach (var consumable in consumables?.Elements("CONSUMABLE").Where(c => c.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            XElement? consumables = GetCategoryElement(Category.Items)?.Element(Consts.Components.ConsumablesList);
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DrinkablesList);
+            XElement? damagables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DamagablesList);
+            foreach (var consumable in consumables?.Elements("CONSUMABLE").Where(c => c.Element(Consts.Items.ID)?.Value == obj.Object_Id))
             {
                 consumable.Remove();
                 removedCount++;
             }
-            foreach (var drinkable in drinkables?.Elements("DRINKABLE").Where(d => d.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            foreach (var drinkable in drinkables?.Elements("DRINKABLE").Where(d => d.Element(Consts.Items.ID)?.Value == obj.Object_Id))
             {
                 drinkable.Remove();
                 removedCount++;
             }
-            foreach (var damagable in damagables?.Elements("DAMAGABLE").Where(d => d.Element("OBJECT_ID")?.Value == obj.Object_Id))
+            foreach (var damagable in damagables?.Elements("DAMAGABLE").Where(d => d.Element(Consts.Items.ID)?.Value == obj.Object_Id))
             {
                 damagable.Remove();
                 removedCount++;
@@ -301,7 +338,7 @@ namespace GHVRQ_Save_Manager.XML
 
         public static void CreateNewObject(GHVRObject obj)
         {
-            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element("OBJECTS_LIST");
+            XElement? itemsElement = GetCategoryElement(Category.Items)?.Element(Consts.Items.ObjectsList);
             if (itemsElement == null) return;
             
             XElement newObject = new("OBJECT",
@@ -321,6 +358,58 @@ namespace GHVRQ_Save_Manager.XML
             );
             itemsElement.Add(newObject);
             ItemsPage.OnNewGHVRObjectCreated.Invoke(null, obj);
+        }
+
+        public static void CreateNewComponent(IObjectComponent component)
+        {
+            XElement? consumables = GetCategoryElement(Category.Items)?.Element(Consts.Components.ConsumablesList);
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DrinkablesList);
+            XElement? damagables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DamagablesList);
+            if (component is ConsumableComponent consumable)
+            {
+                consumables?.Add(consumable.XMLElement);
+            }
+            else if (component is DrinkableComponent drinkable)
+            {
+                drinkables?.Add(drinkable.XMLElement);
+            }
+            else if (component is DamagableComponent damagable)
+            {
+                damagables?.Add(damagable.XMLElement);
+            }
+        } 
+
+        public static void CreateNewLiquid(ref Liquid liquid, DrinkableComponent drinkable)
+        {
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DrinkablesList);
+            if (drinkables == null) return;
+
+            XElement? drinkableElement = drinkables.Elements("DRINKABLE").FirstOrDefault(d => d.Element(Consts.Components.ID)?.Value == drinkable.COMPONENT_ID);
+            if (drinkableElement == null) return;
+
+            XElement? mixtureElement = drinkableElement.Element("MIXTURE");
+            if (mixtureElement == null) return;
+
+            XElement liquidElement = new("LIQUID",
+                new XElement("liquidID", liquid.liquidID),
+                new XElement("concentration", liquid.concentration.ToString().Replace(",", ".")),
+                new XElement("amount", liquid.amount.ToString().Replace(",", "."))
+            );
+            mixtureElement.Add(liquidElement);
+            liquid.XMLElement = liquidElement;
+        }
+
+        public static void RemoveLiquid(Liquid liquid, DrinkableComponent drinkable)
+        {
+            XElement? drinkables = GetCategoryElement(Category.Items)?.Element(Consts.Components.DrinkablesList);
+            if (drinkables == null) return;
+            XElement? drinkableElement = drinkables.Elements("DRINKABLE").FirstOrDefault(d => d.Element(Consts.Components.ID)?.Value == drinkable.COMPONENT_ID);
+            if (drinkableElement == null) return;
+            XElement? mixtureElement = drinkableElement.Element("MIXTURE");
+            if (mixtureElement == null) return;
+            XElement? liquidElement = mixtureElement.Elements("LIQUID").FirstOrDefault(l => l.Element("liquidID")?.Value == liquid.liquidID.ToString());
+            if (liquidElement == null) return;
+            liquidElement.Remove();
         }
 
         public enum Category
